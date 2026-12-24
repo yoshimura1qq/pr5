@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVE — музыкальный каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand"><span class="record-logo" aria-hidden="true"></span> ARCHIVE<span class="brand-dot">.</span></div>
+            <nav aria-label="Основная навигация">
+                <button type="button" id="navCatalog" class="nav-btn active" aria-current="page">Каталог</button>
+                <button type="button" id="navFavorites" class="nav-btn">Избранное <span id="navFavCount" class="nav-count">0</span></button>
+            </nav>
+            <button type="button" id="openAlbumForm" class="primary-btn"><span aria-hidden="true">+</span> Добавить альбом</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <p id="appStatus" class="app-status" role="status"></p>
+
+        <section id="catalogPage" aria-labelledby="catalogHeading">
+            <div class="page-heading">
+                <div>
+                    <h1 id="catalogHeading">Коллекция альбомов</h1>
+                    <p id="collectionSummary" class="muted">Музыкальная коллекция</p>
+                </div>
+            </div>
+
+            <div class="catalog-layout">
+                <section class="catalog-panel" aria-labelledby="listHeading">
+                    <div class="section-head">
+                        <h2 id="listHeading">Альбомы <span id="albumCount" class="count"></span></h2>
+                    </div>
+                    <div class="filters">
+                        <div class="search-box">
+                            <label class="visually-hidden" for="search">Поиск альбомов</label>
+                            <span aria-hidden="true">⌕</span>
+                            <input id="search" type="search" placeholder="Поиск по коллекции">
+                        </div>
+                        <label class="visually-hidden" for="sort">Сортировка</label>
+                        <select id="sort">
+                            <option value="default">По добавлению</option>
+                            <option value="year-desc">Год: новые</option>
+                            <option value="year-asc">Год: старые</option>
+                            <option value="artist">Исполнитель: А–Я</option>
+                        </select>
+                    </div>
+                    <div id="albumGrid" class="album-grid"></div>
+                    <p id="albumEmpty" class="empty" hidden>По вашему запросу ничего не найдено.</p>
+                </section>
+
+                <section id="detailPanel" class="detail-panel" aria-labelledby="detailTitle">
+                    <div class="detail-head">
+                    <div id="detailCover" class="detail-cover"></div>
+                    <div class="detail-info">
+                        <h2 id="detailTitle"></h2>
+                        <p id="detailArtist" class="artist"></p>
+                        <p id="detailMeta" class="muted"></p>
+                        <div class="rating-area">
+                            <span>Ваша оценка</span>
+                            <div id="rating" class="stars" role="group" aria-label="Оценка альбома"></div>
+                            <span id="ratingLabel" class="muted"></span>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="track-section">
+                        <div class="section-head tracks-heading">
+                            <h3>Трек-лист <span id="trackCount" class="count"></span></h3>
+                            <button type="button" id="openTrackForm" class="outline-btn">+ Трек</button>
+                        </div>
+
+                        <form id="trackForm" class="track-form" novalidate hidden>
+                            <div class="field">
+                                <label for="trackName">Название трека</label>
+                                <input id="trackName" type="text" placeholder="Название" aria-describedby="trackNameError">
+                                <span class="error" id="trackNameError"></span>
+                            </div>
+                            <div class="field">
+                                <label for="duration">Длительность</label>
+                                <input id="duration" type="text" placeholder="3:45" aria-describedby="durationError">
+                                <span class="error" id="durationError"></span>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="primary-btn">Добавить трек</button>
+                                <button type="button" id="cancelTrack" class="text-btn">Отмена</button>
+                            </div>
+                        </form>
+
+                        <div class="track-table-head"><span>#</span><span>Название</span><span>Время</span><span>♡</span></div>
+                        <div id="trackList" class="track-list"></div>
+                        <p id="trackEmpty" class="empty" hidden>Трек-лист пуст. Добавьте первый трек.</p>
+                    </div>
+                </section>
+            </div>
+
+            <section id="albumFormPanel" class="form-panel" aria-labelledby="addHeading" hidden>
+                <div class="section-head">
+                    <h2 id="addHeading">Добавить альбом</h2>
+                    <button type="button" id="cancelAlbum" class="text-btn">Закрыть</button>
+                </div>
+                <form id="albumForm" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="artist">Исполнитель</label>
+                            <input id="artist" type="text" placeholder="Например, Bladee" aria-describedby="artistError">
+                            <span class="error" id="artistError"></span>
+                        </div>
+                        <div class="field">
+                            <label for="title">Название альбома</label>
+                            <input id="title" type="text" placeholder="Название альбома" aria-describedby="titleError">
+                            <span class="error" id="titleError"></span>
+                        </div>
+                        <div class="field">
+                            <label for="year">Год выпуска</label>
+                            <input id="year" type="text" inputmode="numeric" placeholder="2024" aria-describedby="yearError">
+                            <span class="error" id="yearError"></span>
+                        </div>
+                        <div class="field">
+                            <label for="genre">Жанр</label>
+                            <input id="genre" type="text" placeholder="Hip-hop" aria-describedby="genreError">
+                            <span class="error" id="genreError"></span>
+                        </div>
+                        <div class="field cover-field">
+                            <label for="cover">URL обложки <span class="muted">(необязательно)</span></label>
+                            <input id="cover" type="url" placeholder="https://example.com/cover.jpg" aria-describedby="coverError">
+                            <span id="coverError" class="error"></span>
+                        </div>
+                    </div>
+                    <button class="primary-btn" type="submit">Сохранить альбом</button>
+                </form>
+            </section>
+        </section>
+
+        <section id="favoritesPage" aria-labelledby="favoritesHeading" hidden>
+            <div class="page-heading">
+                <div>
+                    <h1 id="favoritesHeading">Избранное</h1>
+                    <p id="favoritesSummary" class="muted"></p>
+                </div>
+            </div>
+            <section class="favorites-panel">
+                <div class="section-head"><h2>Мой плейлист <span id="favoriteCount" class="count"></span></h2></div>
+                <div id="favoriteList"></div>
+                <div id="favoriteEmpty" class="empty-favorites">
+                    <span class="empty-heart" aria-hidden="true">♡</span>
+                    <h3>Здесь будут любимые треки</h3>
+                    <p class="muted">Откройте альбом и отметьте нужные композиции сердечком.</p>
+                    <button type="button" id="backCatalog" class="outline-btn">Открыть каталог</button>
+                </div>
+            </section>
+        </section>
+    </main>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
